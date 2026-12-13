@@ -15,7 +15,7 @@
 
 **[English](README.md) | [العربية](README.ar.md) | [繁體中文（台灣）](README.zh-TW.md)**
 
-**[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 1.2.2](https://github.com/sudiptacmd/homedroid/releases/tag/v1.2.2) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
+**[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 1.2.2](https://github.com/kalugin1988/homedroid/releases/tag/v1.2.2-ru) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
 That phone in your drawer still has a CPU, a camera, Wi-Fi and storage. It can do more than
 hold a charge badly. **Homedroid turns an old Android phone into a self-hosted home server**:
@@ -109,18 +109,18 @@ APK is larger. Apps and AI models download separately.
 
 | Phone | APK |
 |---|---|
-| Most phones, 64-bit ARM | [homedroid-1.2.2-arm64-v8a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-1.2.2-arm64-v8a.apk) |
-| Older 32-bit ARM phones | [homedroid-1.2.2-armeabi-v7a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-1.2.2-armeabi-v7a.apk) |
-| x86_64 emulators / compatible Chromebooks | [homedroid-1.2.2-x86_64.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-1.2.2-x86_64.apk) |
-| Not sure; larger download | [homedroid-1.2.2-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-1.2.2-universal.apk) |
+| Most phones, 64-bit ARM | [homedroid-1.2.2-ru-arm64-v8a.apk](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-1.2.2-ru-arm64-v8a.apk) |
+| Older 32-bit ARM phones | [homedroid-1.2.2-ru-armeabi-v7a.apk](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-1.2.2-ru-armeabi-v7a.apk) |
+| x86_64 emulators / compatible Chromebooks | [homedroid-1.2.2-ru-x86_64.apk](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-1.2.2-ru-x86_64.apk) |
+| Not sure; larger download | [homedroid-1.2.2-ru-universal.apk](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-1.2.2-ru-universal.apk) |
 
 Open the APK on the phone and allow installation from your browser or file manager, or run:
 
 ```sh
-adb install homedroid-1.2.2-arm64-v8a.apk
+adb install homedroid-1.2.2-ru-arm64-v8a.apk
 ```
 
-Check APK downloads against [SHA256SUMS](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/SHA256SUMS).
+Check APK downloads against [SHA256SUMS](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/SHA256SUMS).
 Signed releases install over earlier signed releases and keep your apps and data.
 **Updating Homedroid:** dashboard → Settings → App updates. Android may ask for confirmation
 on the phone. **Updating installed server apps:** use their Update button in Apps or Modules.
@@ -133,10 +133,10 @@ it opens a local control page at `http://127.0.0.1:8891`.
 
 | Computer | 0.9.6 or newer download |
 |---|---|
-| Linux x86_64 | [homedroid-desktop-v1.2.2-linux-x86_64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-desktop-v1.2.2-linux-x86_64.tar.gz) |
-| Linux ARM64 | [homedroid-desktop-v1.2.2-linux-aarch64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-desktop-v1.2.2-linux-aarch64.tar.gz) |
-| Windows x86_64 | [homedroid-desktop-v1.2.2-windows-x86_64.zip](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-desktop-v1.2.2-windows-x86_64.zip) |
-| macOS Intel + Apple Silicon | [homedroid-desktop-v1.2.2-macos-universal.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.2.2/homedroid-desktop-v1.2.2-macos-universal.tar.gz) |
+| Linux x86_64 | [homedroid-desktop-v1.2.2-ru-linux-x86_64.tar.gz](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-desktop-v1.2.2-ru-linux-x86_64.tar.gz) |
+| Linux ARM64 | [homedroid-desktop-v1.2.2-ru-linux-aarch64.tar.gz](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-desktop-v1.2.2-ru-linux-aarch64.tar.gz) |
+| Windows x86_64 | [homedroid-desktop-v1.2.2-ru-windows-x86_64.zip](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-desktop-v1.2.2-ru-windows-x86_64.zip) |
+| macOS Intel + Apple Silicon | [homedroid-desktop-v1.2.2-ru-macos-universal.tar.gz](https://github.com/kalugin1988/homedroid/releases/download/v1.2.2-ru/homedroid-desktop-v1.2.2-ru-macos-universal.tar.gz) |
 
 [All releases](https://github.com/sudiptacmd/homedroid/releases) ·
 [Desktop setup and permissions](desktop/README.md) ·
