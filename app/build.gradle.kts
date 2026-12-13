@@ -37,10 +37,14 @@ val releaseKey: Map<String, String>? = run {
  * (in CI, the REPO secret) or keystore.properties "updateRepo"; without either, upstream.
  */
 val updateRepo: String = run {
-    val fromFile = rootProject.file("keystore.properties").takeIf { it.exists() }
+    // Tolerate common secret forms: whitespace and "https://github.com/owner/name(.git)".
+    val raw = rootProject.file("keystore.properties").takeIf { it.exists() }
         ?.let { file -> Properties().apply { file.inputStream().use(::load) }.getProperty("updateRepo") }
-    fromFile?.takeIf { it.isNotBlank() }
-        ?: System.getenv("HOMEDROID_UPDATE_REPO")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("HOMEDROID_UPDATE_REPO")
+    raw?.trim()?.takeIf { it.isNotBlank() }
+        ?.removePrefix("https://")?.removePrefix("http://")?.removePrefix("www.")
+        ?.removePrefix("github.com/")?.trimEnd('/')?.removeSuffix(".git")
+        ?.takeIf { it.matches(Regex("[^\\s/]+/[^\\s/]+")) }
         ?: "sudiptacmd/homedroid"
 }
 
