@@ -159,8 +159,9 @@ test('the Portuguese routes offer the APKs tracked by release automation', async
   const expectedLinks = name => expectedAssets(name).filter(asset => asset.endsWith('.apk'))
     .map(asset => `v${name}/${asset}`).sort();
   assert.deepEqual(apkLinks(homepage), expectedLinks(version.name));
+  // Keep the channel suffix ("" upstream): the fork's docs URLs stay v1.2.3-ru after the bump.
   const rewritten = rewrite('site/pt-br/index.html', homepage, version.number, '1.2.3', '2026-12-02');
-  assert.deepEqual(apkLinks(rewritten), expectedLinks('1.2.3'));
+  assert.deepEqual(apkLinks(rewritten), expectedLinks(`1.2.3${version.suffix}`));
 });
 
 test('the newest complete release is picked by version, skipping drafts, odd tags and unfinished uploads', async () => {
