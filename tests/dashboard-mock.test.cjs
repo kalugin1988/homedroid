@@ -624,7 +624,12 @@ test('mock check-git and per-deploy check validate Git access, and export keeps 
   assert.deepEqual(exp.envKeys, ['A']);
   assert.equal(exp.repo, 'https://example.com/you/priv');
   assert.ok(!JSON.stringify(exp).includes(SECRET), 'the export must not carry the secret');
-  // An upload deploy has no Git access to check. The deploy job from 'priv' must finish first.
+  // Secrets storage round-trips: created as dotenv, switched back to storage in the settings.
+  await f.waitFor('job', data => !data.running);
+  const dot = (await f.request('deploys', 'POST', {name: 'dot', repo: 'https://example.com/you/dot', port: 3303, runtime: 'node', env: {V: 'x'}, secretKind: 'dotenv'})).data;
+  assert.equal(dot.secretKind, 'dotenv');
+  assert.equal((await f.request('deploys/dot/settings', 'POST', {secretKind: 'storage'})).data.secretKind, 'storage');
+  // An upload deploy has no Git access to check. The deploy jobs must finish first.
   await f.waitFor('job', data => !data.running);
   assert.equal((await f.request('deploys', 'POST', {name: 'up', source: 'upload', port: 3302, env: {}})).status, 200);
   const refused = await f.request('deploys/up/check', 'POST', {});

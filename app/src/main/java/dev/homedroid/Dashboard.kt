@@ -1140,10 +1140,20 @@ class Dashboard(private val ctx: Context) {
         } catch (e: IllegalArgumentException) {
             return Response.error(400, e.message ?: "invalid deployment")
         }
+        // "dotenv" secrets go to the file beside the project right away; the stored JSON
+        // keeps only the keys, so nothing shows up twice when the settings are exported.
+        if (d.secretKind == "dotenv") try {
+            val merged = deploys.writeDotenv(d, alpine, d.env)
+            deploys.storeEnvKeysOnly(d.id, merged.keys)
+        } catch (e: IllegalArgumentException) {
+            deploys.remove(d.id)
+            return Response.error(400, e.message ?: "invalid environment variables")
+        }
         // An uploaded project deploys once its archive arrives.
         if (d.source == "git") ServerService.deploy(ctx, d.id)
         // The hook secrets are shown this once; only the token's hash is kept.
-        return Response.json(d.toJson(null).put("token", deploys.issueToken(d.id)).put("webhookSecret", d.webhookSecret))
+        val fresh = deploys.get(d.id) ?: d
+        return Response.json(fresh.toJson(null).put("token", deploys.issueToken(d.id)).put("webhookSecret", fresh.webhookSecret))
     }
 
     private fun deployAction(id: String, action: String): Response {

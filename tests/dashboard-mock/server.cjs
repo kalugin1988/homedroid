@@ -717,7 +717,7 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800, s
         const d = need(p.deploys.find(x => x.id === s[1]));
         return send(res, {kind: 'homedroid-deploy-settings', version: 1, name: d.name, source: d.source || 'git', repo: d.source === 'git' ? (d.repo || '').replace(/:\/\/[^@/]+@/, '://') : '', branch: d.branch,
           port: d.port, runtime: d.runtime, build: d.build, start: d.start, envKeys: Object.keys(d.env || {}).sort(), auth: {kind: d.auth?.kind || 'none', user: d.auth?.user || ''},
-          autoDeploy: !!d.autoDeploy, replicated: !!d.replicated, balanced: d.balanced || null, pipeline: d.pipeline || []});
+          autoDeploy: !!d.autoDeploy, secretKind: d.secretKind || 'storage', replicated: !!d.replicated, balanced: d.balanced || null, pipeline: d.pipeline || []});
       }
       if (method === 'DELETE' && s.length === 2) { need(p.deploys.find(x => x.id === s[1])); p.deploys = p.deploys.filter(x => x.id !== s[1]); return send(res, ok); }
     }

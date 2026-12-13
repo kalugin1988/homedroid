@@ -116,6 +116,7 @@ object GitAuthCore {
         .put("envKeys", JSONArray(d.env.keys.sorted()))
         .put("auth", JSONObject().put("kind", d.auth.kind).put("user", d.auth.user))
         .put("autoDeploy", d.autoDeploy)
+        .put("secretKind", d.secretKind)
         .put("replicated", d.replicated)
         .put("balanced", d.balance?.toJson() ?: JSONObject.NULL)
         .put("pipeline", Pipelines.toJson(d.pipeline))
