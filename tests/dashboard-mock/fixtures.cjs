@@ -544,6 +544,7 @@ function deployJson(p, x, withState = true) {
   const dmn = daemon(p, 'deploy-' + x.id);
   const o = {id: x.id, name: x.name, repo: (x.repo || '').replace(/:\/\/[^@/]+@/, '://***@'), branch: x.branch, port: x.port, runtime: x.runtime, build: x.build,
     start: x.start, env: Object.fromEntries(Object.keys(x.env).map(k => [k, '***'])), autoDeploy: x.autoDeploy,
+    auth: {kind: x.auth?.kind || 'none', user: x.auth?.user || '', hasSecret: !!(x.auth?.secret || x.auth?.hasSecret), hasKey: !!(x.auth?.key || x.auth?.hasKey)},
     source: x.source || 'git', replicated: !!x.replicated, replica: !!x.replica, balanced: x.balanced || null, pipeline: x.pipeline || [],
     hasToken: !!x.token, hasWebhookSecret: !!x.webhookSecret,
     hooks: {deploy: `/hooks/deploy/${x.id}`, artifact: `/hooks/deploy/${x.id}/artifact`, github: `/hooks/github/${x.id}`},

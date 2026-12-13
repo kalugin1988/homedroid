@@ -297,6 +297,22 @@ class DeployApi(private val ctx: Context, private val paths: Paths) {
                 ServerService.submitJob { ops.manualPipeline(id, run) } ?: return Response.error(503, "The server isn't running")
                 Response.json(JSONObject().put("ok", true).put("run", run.getString("id")))
             }
+            r.method == "GET" && action == "export" && rest.isEmpty() ->
+                Response.json(GitAuthCore.exportJson(d))
+            r.method == "POST" && action == "check" && rest.isEmpty() -> {
+                // The settings form's "Check access": verified with the stored credentials,
+                // so masked secrets never travel to the browser and back.
+                if (d.source != "git") return Response.error(409, "${d.name} deploys from an upload")
+                if (!alpine.installed) return Response.error(409, "Install the Alpine system first")
+                val head = StringBuilder()
+                val rc = try {
+                    alpine.run(deploys.remoteHeadScript(), { line -> if (head.isEmpty()) head.append(line.trim()) }, deploys.buildEnv(d))
+                } catch (e: Exception) {
+                    return Response.error(400, e.message ?: "the check couldn't run")
+                }
+                if (rc == 0 && head.length == 40) Response.json(JSONObject().put("ok", true).put("head", head.toString()))
+                else Response.error(400, "Git couldn't reach the repository with the stored credentials")
+            }
             r.method == "GET" && action == "runs" && rest.isEmpty() ->
                 Response.json(JSONObject().put("runs", jsonArray(deploys.runs(id).list())))
             r.method == "GET" && action == "runs" && rest.size == 1 ->
@@ -367,6 +383,6 @@ class DeployApi(private val ctx: Context, private val paths: Paths) {
     private fun background(block: () -> Unit) = Thread({ runCatching(block) }, "deploy-balancer").apply { isDaemon = true; start() }
 
     companion object {
-        val ACTIONS = setOf("redeploy", "upload", "token", "settings", "pipeline", "runs", "replica")
+        val ACTIONS = setOf("redeploy", "upload", "token", "settings", "pipeline", "runs", "replica", "export", "check")
     }
 }
